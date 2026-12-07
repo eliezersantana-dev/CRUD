@@ -1,4 +1,4 @@
-# CRUD dos Crias — Sistema de Cadastro de Clientes e Contatos
+# CRUD  — Sistema de Cadastro de Clientes e Contatos
 
 Projeto Integrador do Senac (ADS). Sistema em **Java Console** que usa **matrizes** (`String[][]`) como estrutura de dados.
 
