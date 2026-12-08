@@ -2,7 +2,6 @@
 
 Projeto Integrador do Senac (ADS). Sistema em **Java Console** que usa **matrizes** (`String[][]`) como estrutura de dados.
 
-**Repositório:** https://github.com/eliezersantana-dev/CRUD
 
 ## 1. Contexto
 
