@@ -1,6 +1,8 @@
-# CRUD  — Sistema de Cadastro de Clientes e Contatos
+# CRUD — Sistema de Cadastro de Clientes e Contatos
 
 Projeto Integrador do Senac (ADS). Sistema em **Java Console** que usa **matrizes** (`String[][]`) como estrutura de dados.
+
+**Repositório:** https://github.com/eliezersantana-dev/CRUD
 
 ## 1. Contexto
 
@@ -23,12 +25,11 @@ Sistema CRUD completo com:
 
 | Membro | Responsabilidades |
 |---|---|
-| **Makay** | Estrutura base, menus (principal, clientes e contatos), `aumentarMatrizClientes`, `aumentarMatrizContatos`, `copiarLinha`, integração final |
-| **Eli** | `incluirCliente`, `listarClientesTabela`, `limparLinha`, `incluirContato`, `listarContatosTabela` |
-| **Biel** | `buscarClientePorCodigo`, consulta por código, `alterarCliente`, `buscarContatoPorCodigo`, `listarContatosPorCliente`, plano de testes |
-| **Leonnys** | `apagarCliente`, `apagarContato`, `removerContatosDoCliente`, integração da exclusão com os contatos, Trello |
-| **Sanches** | `compararNomeCharPorChar`, `trocarLinhas`, `ordenarClientesPorNome`, relatórios, apresentação e testes finais |
-| **Rafael** | Git (branches, revisão e merge), README, `alterarContato`, inativar e reativar cliente, extras |
+| **Makay** | Estrutura base, menus (principal, clientes, contatos e relatórios), `aumentarMatrizClientes`, `aumentarMatrizContatos`, `copiarLinha`, Git (branches, revisão e merge) e integração final |
+| **Eli** | `incluirCliente`, `listarClientesTabela`, `limparLinha`, `incluirContato`, `listarContatosTabela`, README |
+| **Biel** | `buscarClientePorCodigo`, consulta por código, `alterarCliente`, `buscarContatoPorCodigo`, `listarContatosPorCliente`, `alterarContato`, plano de testes |
+| **Leonnys** | `apagarCliente`, `apagarContato`, `removerContatosDoCliente`, integração da exclusão com os contatos, inativar e reativar cliente, Trello |
+| **Sanches** | `compararNomeCharPorChar`, `trocarLinhas`, `ordenarClientesPorNome`, relatórios, extras (pesquisa por nome, contatos por tipo), apresentação e testes finais |
 
 ## 4. Estrutura das matrizes
 
@@ -57,73 +58,91 @@ Sistema CRUD completo com:
 
 Linha vazia: `matriz[i][0] == null`.
 
-## 5. Menu principal
+## 5. Menus
+
+**Menu principal**
 
 ```
-1 - Gerenciar clientes
-2 - Gerenciar contatos
+1 - Clientes
+2 - Contatos
 3 - Relatórios
 0 - Sair
 ```
 
-## 6. CRUD de clientes
+**Menu de clientes**
 
 ```
 1 - Incluir cliente
-2 - Listar clientes (todos os clientes)
+2 - Listar clientes
 3 - Consultar cliente por código
 4 - Alterar cliente
-5 - Apagar cliente
-6 - Ordenar por nome
+5 - Apagar cliente e seus contatos
+6 - Ordenar clientes por nome
+7 - Inativar / Reativar cliente
 0 - Voltar
 ```
 
-- **Incluir:** pede nome, CPF/CNPJ, data de nascimento, sexo, cidade, estado e status. O código é gerado automaticamente (maior código da matriz + 1).
-- **Listar:** sempre em formato de tabela (não é aceito formato vertical).
-- **Alterar:** lista os clientes, pede o código, mostra o cliente encontrado, confirma (S/N) e pede os novos dados.
-- **Apagar:** lista os clientes, mostra o cliente encontrado e confirma a exclusão (S/N). **Ao excluir um cliente, todos os seus contatos são removidos.**
-
-```
-Código | Nome           | CPF/CNPJ  | Nascimento | Sexo | Cidade    | Estado | Status
---------------------------------------------------------------------------------------
-1      | Maria Souza    | 111111111 | 10/05/1990 | F    | São Paulo | SP     | ATIVO
-```
-
-## 7. CRUD de contatos
+**Menu de contatos**
 
 ```
 1 - Incluir contato
-2 - Listar contatos (todos os clientes)
+2 - Listar contatos
 3 - Listar contatos de um cliente
 4 - Alterar contato
 5 - Apagar contato
 0 - Voltar
 ```
 
+**Menu de relatórios**
+
+```
+1 - Clientes com total de contatos
+2 - Sumarização
+3 - Pesquisar cliente por parte do nome
+4 - Listar contatos por tipo
+5 - Ordenar contatos por tipo
+0 - Voltar
+```
+
+## 6. Clientes
+
+- **Incluir:** pede nome, CPF/CNPJ, data de nascimento, sexo, cidade, estado e status (ATIVO ou INATIVO). O código é gerado automaticamente (maior código da matriz + 1).
+- **Listar:** sempre em formato de tabela, com o total de clientes no final.
+- **Consultar:** localiza o cliente pelo código e mostra seus dados.
+- **Alterar:** localiza o cliente pelo código e altera os dados.
+- **Apagar:** pede confirmação (S/N) e recria a matriz sem a linha. **Ao excluir um cliente, todos os seus contatos são removidos.**
+- **Ordenar por nome:** ordenação manual (bubble sort) com comparação caractere por caractere.
+- **Inativar / Reativar:** alterna o status do cliente entre ATIVO e INATIVO, em vez de apagar.
+
+```
+COD    NOME                 CPF                NASCIMENTO    SEXO       CIDADE             UF       STATUS
+1      Maria Souza          111111111          10/05/1990    F          São Paulo          SP       ATIVO
+```
+
+## 7. Contatos
+
 - **Incluir:** pede primeiro o código do cliente. O contato só é incluído se o cliente existir; o sistema mostra "Cliente encontrado: nome". Status sempre ATIVO.
 - **Tipos sugeridos:** Telefone, WhatsApp, Email, Instagram, Site, LinkedIn, Outro.
 - **Listar:** tabela com o nome do cliente (JOIN manual).
 - **Listar por cliente:** mostra apenas os contatos do cliente escolhido.
 - **Alterar:** altera tipo e valor; o status continua ATIVO.
-- **Apagar:** confirma (S/N) e recria a matriz sem a linha removida.
+- **Apagar:** pede confirmação (S/N) e recria a matriz sem a linha removida.
 
 ```
-CodCont | CodCli | Nome Cliente | Tipo     | Valor           | Status
-----------------------------------------------------------------------
-1       | 1      | Maria Souza  | Email    | maria@email.com | ATIVO
-2       | 1      | Maria Souza  | WhatsApp | 11999998888     | ATIVO
+CodCont | CodCli | Nome Cliente         | Tipo         | Valor                     | Status
+1       | 1      | Maria Souza          | Email        | maria@email.com           | ATIVO
+2       | 1      | Maria Souza          | WhatsApp     | 11999998888               | ATIVO
 ```
 
-## 8. Relatórios
+## 8. Relatórios e extras
 
-- Clientes com o total de contatos de cada um, e no final o total de clientes e o total de contatos
-- Sumarização de dados:
-  - Total de clientes
-  - Total de contatos
-  - Média de contatos por cliente
-  - Clientes sem contato
+- **Clientes com total de contatos:** lista cada cliente com a quantidade de contatos e, no final, o total de clientes e o total de contatos.
+- **Sumarização:** total de clientes, total de contatos, média de contatos por cliente e clientes sem contato.
+- **Pesquisar cliente por parte do nome.**
+- **Listar contatos por tipo.**
+- **Ordenar contatos por tipo.**
 
-## 9. Funções obrigatórias
+## 9. Funções
 
 | Grupo | Função | Responsável |
 |---|---|---|
@@ -138,25 +157,24 @@ CodCont | CodCli | Nome Cliente | Tipo     | Valor           | Status
 | Contatos | `incluirContato` | Eli |
 | Contatos | `listarContatosTabela` | Eli |
 | Contatos | `listarContatosPorCliente` | Biel |
-| Contatos | `alterarContato` | Rafael |
+| Contatos | `alterarContato` | Biel |
 | Contatos | `apagarContato` | Leonnys |
 | Auxiliares | `compararNomeCharPorChar` | Sanches |
 | Auxiliares | `copiarLinha` | Makay |
 | Auxiliares | `limparLinha` | Eli |
 | Auxiliares | `trocarLinhas` | Sanches |
 
-Funções de apoio criadas pela squad: `buscarContatoPorCodigo` (Biel) e `removerContatosDoCliente` (Leonnys).
+**Funções de apoio criadas pela squad:** `buscarContatoPorCodigo` (Biel), `removerContatosDoCliente` e `alternarStatusCliente` (Leonnys), `contarContatosDoCliente` e as funções dos relatórios (Sanches), e `lerInteiro` e `lerNaoVazio` para leitura segura do teclado.
 
 ## 10. Desafio extra
 
-| Extra | Responsável |
+| Extra | Situação |
 |---|---|
-| Pesquisar cliente por parte do nome | Rafael |
-| Listar contatos por tipo | Rafael |
-| Ordenar contatos por tipo | Rafael |
-| Inativar cliente em vez de apagar | Rafael |
-| Menu para reativar cliente | Rafael |
-| Validar CPF/CNPJ apenas pelo tamanho | A definir |
+| Pesquisar cliente por parte do nome | Feito |
+| Listar contatos por tipo | Feito |
+| Ordenar contatos por tipo | Feito |
+| Inativar cliente em vez de apagar | Feito |
+| Menu para reativar cliente | Feito |
 
 ## 11. Regras técnicas
 
@@ -171,6 +189,7 @@ Funções de apoio criadas pela squad: `buscarContatoPorCodigo` (Biel) e `remove
 - Parâmetro de posição: `posicao`
 - Contadores do `for`: `i`, `j`, `c`, `x` (nessa ordem)
 - A quantidade não é passada: usar `.length` e ignorar as linhas `null`
+- Constantes `static final` para os índices das colunas (`CLI_*` para clientes e `CON_*` para contatos)
 - `copiarLinha`, `limparLinha` e `trocarLinhas` usam `linha.length`, pois `clientes` tem 8 colunas e `contatos` tem 5
 - Funções que mudam o tamanho da matriz (`aumentarMatriz...`, `incluir...`, `apagar...`, `removerContatosDoCliente`) devolvem a matriz nova (`String[][]`); as demais (`alterar...`, `listar...`) são `void`
 
@@ -186,20 +205,21 @@ contatos = removerContatosDoCliente(contatos, codigoCliente);
 
 1. Makay entrega as matrizes, os menus e `aumentarMatriz...`
 2. Biel entrega `buscarClientePorCodigo` e `buscarContatoPorCodigo`
-3. Eli, Leonnys, Sanches e Rafael trabalham em paralelo
+3. Eli, Leonnys e Sanches trabalham em paralelo
 4. Makay faz a integração final e todos fazem os testes
 
-## 14. Git
+## 14. Git e Trello
 
-Branches, padrão de commits e fluxo de merge: **a definir** pela squad (responsável: Rafael).
+- **Git e GitHub:** o código foi versionado no repositório https://github.com/eliezersantana-dev/CRUD, com as alterações de cada membro integradas por Makay.
+- **Trello:** as tarefas foram organizadas em quadro mantido por Leonnys, seguindo o Backlog sugerido no enunciado.
 
-## 15. Trello
-
-Quadro mantido pelo Leonnys, seguindo o Backlog sugerido no enunciado (estrutura, matrizes, menus, CRUDs, ordenação, relatórios, README, plano de testes e testes finais).
-
-## 16. Como executar
+## 15. Como executar
 
 ```bash
 javac Main.java
 java Main
 ```
+
+## 16. Status
+
+Projeto concluído e entregue.
